@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Still Got It: A Fighter’s Return | Training Log &amp; Blog</title>
+  <meta name="description" content="Still Got It: A Fighter's Return — A daily training log covering fast-twitch conditioning, Iron Palm progress, and the road back in North West Tasmania." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-card: #141414;
+      --accent-red: #9e1b24;
+      --accent-red-bright: #be222d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .pulse-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    .glass-card {
+      background: rgba(20, 20, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .category-btn {
+      transition: all 0.2s ease;
+    }
+
+    .category-btn.active {
+      background-color: #9e1b24;
+      border-color: #be222d;
+      color: #ffffff;
+    }
+
+    /* Post body typography */
+    .post-body p {
+      margin-bottom: 1.15rem;
+      color: #d4d4d4;
+      line-height: 1.75;
+    }
+
+    .post-body h3 {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin: 1.5rem 0 0.6rem;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#be222d] pulse-dot shrink-0"></span>
+        <div>
+          <span class="font-display text-lg sm:text-xl font-bold tracking-[0.06em] uppercase text-white block leading-none">
+            Still Got It
+          </span>
+          <span class="text-[10px] sm:text-xs tracking-[0.16em] uppercase text-neutral-400">
+            A Fighter&rsquo;s Return
+          </span>
+        </div>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-neutral-300">
+        <a href="#latest" class="hover:text-white transition-colors">Latest</a>
+        <a href="#archive" class="hover:text-white transition-colors">Archive</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 w-full max-w-5xl mx-auto px-5 py-10 sm:py-14 space-y-12">
+
+    <!-- About & Live Day Counters -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      <!-- About Card -->
+      <div class="lg:col-span-2 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#9e1b24]/60 bg-[#9e1b24]/15 w-fit mb-4">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-200">
+            About This Blog
+          </span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[0.04em] text-white leading-[1.08] mb-4">
+          Still Got It: <span class="text-[#be222d]">A Fighter&rsquo;s Return</span>
+        </h1>
+        <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-3">
+          This is my honest, day-by-day log documenting the return to peak martial arts conditioning—fast-twitch speed, nervous system training, and Iron Palm work right here in North West Tasmania.
+        </p>
+        <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+          No filters, no highlight reels. Just the daily hours, lessons learned, and the proof that putting the work in pays off.
+        </p>
+      </div>
+
+      <!-- Live Day Counters -->
+      <div class="flex flex-col gap-4 justify-between">
+        <div class="glass-card rounded-2xl p-6 flex-1 flex flex-col justify-center border-l-4 border-l-[#be222d]">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-neutral-400 font-semibold">
+            Current Streak
+          </span>
+          <div class="flex items-baseline gap-2.5 mt-1">
+            <span id="training-days-count" class="font-display text-5xl sm:text-6xl font-bold text-white tabular-nums">49</span>
+            <span class="font-display text-lg uppercase tracking-[0.08em] text-[#be222d]">Days</span>
+          </div>
+          <p class="text-xs text-neutral-400 mt-1">Days Training &bull; Updates daily</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 flex-1 flex flex-col justify-center border-l-4 border-l-neutral-500">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-neutral-400 font-semibold">
+            Conditioning
+          </span>
+          <div class="flex items-baseline gap-2.5 mt-1">
+            <span id="iron-palm-days-count" class="font-display text-5xl sm:text-6xl font-bold text-white tabular-nums">11</span>
+            <span class="font-display text-lg uppercase tracking-[0.08em] text-neutral-300">Days</span>
+          </div>
+          <p class="text-xs text-neutral-400 mt-1">Days on Iron Palm &bull; Updates daily</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Latest Post -->
+    <section id="latest" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-1 bg-[#be222d] rounded-full"></div>
+        <h2 class="font-display text-xl sm:text-2xl font-bold uppercase tracking-[0.06em] text-white">
+          Latest Entry
+        </h2>
+      </div>
+      <div id="featured-post-container">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Category Filters & Post Archive -->
+    <section id="archive" class="space-y-6 pt-4 border-t border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-1 bg-[#be222d] rounded-full"></div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold uppercase tracking-[0.06em] text-white">
+            All Entries &amp; Categories
+          </h2>
+        </div>
+        <span id="post-count-label" class="text-xs uppercase tracking-[0.16em] text-neutral-400"></span>
+      </div>
+
+      <!-- Dynamic Category Buttons -->
+      <div id="category-filters" class="flex flex-wrap gap-2">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Posts Grid -->
+      <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reader Modal for Full Post -->
+  <div
+    id="post-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="glass-card rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden border border-white/15 shadow-2xl">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4 bg-[#111111]">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="modal-category" class="px-2.5 py-0.5 rounded bg-[#9e1b24] text-white font-semibold uppercase tracking-wider"></span>
+          <span id="modal-date" class="text-neutral-400"></span>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          class="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          aria-label="Close article"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.04em] text-white mb-5"></h3>
+        <div id="modal-content" class="post-body text-sm sm:text-base"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 px-5 text-center text-xs text-neutral-500">
+    <p class="uppercase tracking-[0.16em]">
+      Still Got It: A Fighter&rsquo;s Return &bull; North West Tasmania
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      // ============================================================
+      // 1. LIVE AUTOMATIC DAY COUNTERS
+      //    Anchored to Monday, December 21, 2026 (AEDT):
+      //    Training Days = 49, Iron Palm Days = 11
+      // ============================================================
+      const ANCHOR_DATE = new Date('2026-12-21T00:00:00+11:00');
+      const BASE_TRAINING_DAYS = 49;
+      const BASE_IRON_PALM_DAYS = 11;
+
+      function updateDayCounters() {
+        const now = new Date();
+        const msPerDay = 1000 * 60 * 60 * 24;
+        const diffDays = Math.floor((now.getTime() - ANCHOR_DATE.getTime()) / msPerDay);
+        const trainingDaysEl = document.getElementById('training-days-count');
+        const ironPalmDaysEl = document.getElementById('iron-palm-days-count');
+
+        if (trainingDaysEl) {
+          trainingDaysEl.textContent = Math.max(BASE_TRAINING_DAYS, BASE_TRAINING_DAYS + diffDays);
+        }
+        if (ironPalmDaysEl) {
+          ironPalmDaysEl.textContent = Math.max(BASE_IRON_PALM_DAYS, BASE_IRON_PALM_DAYS + diffDays);
+        }
+      }
+
+      updateDayCounters();
+
+      // ============================================================
+      // 2. YOUR BLOG POSTS
+      //    Loads live from posts.json (updated by /admin editor).
+      //    Falls back to the starter posts below if posts.json
+      //    hasn't been created yet.
+      // ============================================================
+      let POSTS = [
+        {
+          id: 'day-49-iron-palm-11',
+          title: 'Day 49 Training & Day 11 on Iron Palm: Still Got It',
+          date: '2026-12-21',
+          category: 'Training Log',
+          excerpt: 'Forty-nine days back on the floor and eleven days into Iron Palm conditioning. Checking in on speed, recovery, and why consistency beats hype.',
+          content: `
+            <p>Day 49 back in consistent training, and Day 11 on the Iron Palm work. The biggest lesson so far is simple: the body remembers more than you think, as long as you respect recovery and stay honest with the work.</p>
+            <h3>Iron Palm Progress</h3>
+            <p>Eleven days in is all about building the habit and conditioning patiently. Short, focused sessions—no rushing, no ego. The hands are feeling solid and responsive.</p>
+            <p>This blog is here to keep the record honest. Whether it's a sharp session or a sluggish morning, it goes in the log.</p>
+          `
+        },
+        {
+          id: 'starting-iron-palm-again',
+          title: 'Starting Iron Palm Conditioning From Day 1',
+          date: '2026-12-10',
+          category: 'Iron Palm',
+          excerpt: 'Why I started conditioning the hands again and the simple rules I follow to keep joints healthy while building real impact.',
+          content: `
+            <p>Iron Palm isn't about smashing your hands blindly. It's about gradual, disciplined conditioning over months so your structure, tendons, and skin adapt properly.</p>
+            <p>Day 1 is in the books. Keep it steady, keep it relaxed, and let time do the heavy lifting.</p>
+          `
+        },
+        {
+          id: 'fast-twitch-return',
+          title: 'Why Fast-Twitch Work Comes First',
+          date: '2026-11-18',
+          category: 'Fast-Twitch',
+          excerpt: 'When you return to training, stamina comes back quickly—speed and nervous system sharpness take deliberate, short-burst focus.',
+          content: `
+            <p>A lot of people jump straight into endless cardio when they get back into martial arts. I prefer to start with fresh nervous system work: short, crisp, explosive bursts followed by full recovery.</p>
+            <p>Train sharp first, then build the engine.</p>
+          `
+        }
+      ];
+
+      // DOM References
+      const featuredContainer = document.getElementById('featured-post-container');
+      const filtersContainer = document.getElementById('category-filters');
+      const postsGrid = document.getElementById('posts-grid');
+      const postCountLabel = document.getElementById('post-count-label');
+      const modal = document.getElementById('post-modal');
+      const modalCategory = document.getElementById('modal-category');
+      const modalDate = document.getElementById('modal-date');
+      const modalTitle = document.getElementById('modal-title');
+      const modalContent = document.getElementById('modal-content');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+
+      let activeCategory = 'All';
+
+      function formatDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr + 'T00:00:00');
+        if (isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString('en-AU', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+
+      // Convert basic Markdown from /admin into clean HTML paragraphs
+      function parseSimpleMarkdown(text) {
+        if (!text) return '';
+        if (text.trim().startsWith('<')) return text;
+        return text
+          .split(/\n\n+/)
+          .map(block => {
+            const trimmed = block.trim();
+            if (trimmed.startsWith('### ')) return `<h3>${trimmed.slice(4)}</h3>`;
+            if (trimmed.startsWith('## ')) return `<h3>${trimmed.slice(3)}</h3>`;
+            return `<p>${trimmed.replace(/\n/g, '<br>')}</p>`;
+          })
+          .join('');
+      }
+
+      async function loadPostsFromCMS() {
+        try {
+          const res = await fetch('/posts.json', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.items) && data.items.length > 0) {
+              POSTS = data.items.map(item => ({
+                ...item,
+                content: parseSimpleMarkdown(item.content)
+              }));
+            }
+          }
+        } catch (err) {
+          // Silently fall back to built-in starter posts
+        }
+        renderFeatured();
+        renderCategories();
+        renderGrid();
+      }
+
+      function openPostModal(post) {
+        if (!post || !modal) return;
+        modalCategory.textContent = post.category;
+        modalDate.textContent = formatDate(post.date);
+        modalTitle.textContent = post.title;
+        modalContent.innerHTML = post.content;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePostModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closePostModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closePostModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closePostModal();
+      });
+
+      function renderFeatured() {
+        if (!featuredContainer || POSTS.length === 0) return;
+        const latest = POSTS[0];
+        featuredContainer.innerHTML = `
+          <article class="glass-card rounded-2xl p-6 sm:p-8 border border-[#9e1b24]/40 hover:border-[#be222d] transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="px-3 py-1 rounded bg-[#9e1b24] text-white text-[11px] font-semibold uppercase tracking-wider">
+                ${latest.category}
+              </span>
+              <span class="text-xs text-neutral-400 uppercase tracking-wider">
+                ${formatDate(latest.date)}
+              </span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-white mb-4">
+              ${latest.title}
+            </h3>
+            <div class="post-body text-sm sm:text-base mb-2">
+              ${latest.content}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderCategories() {
+        if (!filtersContainer) return;
+        const uniqueCategories = ['All', ...new Set(POSTS.map(p => p.category))];
+        filtersContainer.innerHTML = '';
+
+        uniqueCategories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = cat;
+          btn.className = 'category-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-white/15 bg-white/5 text-neutral-300 hover:text-white hover:border-white/30 cursor-pointer';
+          if (cat === activeCategory) {
+            btn.classList.add('active');
+          }
+          btn.addEventListener('click', function () {
+            activeCategory = cat;
+            renderCategories();
+            renderGrid();
+          });
+          filtersContainer.appendChild(btn);
+        });
+      }
+
+      function renderGrid() {
+        if (!postsGrid) return;
+        const filtered = activeCategory === 'All'
+          ? POSTS
+          : POSTS.filter(p => p.category === activeCategory);
+
+        if (postCountLabel) {
+          postCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'Entry' : 'Entries'}`;
+        }
+
+        postsGrid.innerHTML = '';
+        filtered.forEach(post => {
+          const card = document.createElement('article');
+          card.className = 'glass-card rounded-2xl p-6 flex flex-col justify-between hover:border-[#be222d]/70 transition-colors cursor-pointer';
+          card.innerHTML = `
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded bg-white/10 text-neutral-200 text-[10px] font-semibold uppercase tracking-wider">
+                  ${post.category}
+                </span>
+                <span class="text-xs text-neutral-400">
+                  ${formatDate(post.date)}
+                </span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold uppercase tracking-[0.03em] text-white mb-2.5">
+                ${post.title}
+              </h3>
+              <p class="text-neutral-400 text-sm leading-relaxed">
+                ${post.excerpt}
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#be222d]">
+              <span>Read Full Entry</span>
+              <span>&rarr;</span>
+            </div>
+          `;
+          card.addEventListener('click', function () {
+            openPostModal(post);
+          });
+          postsGrid.appendChild(card);
+        });
+      }
+
+      renderFeatured();
+      renderCategories();
+      renderGrid();
+      loadPostsFromCMS();
+    })();
+  </script>
+</body>
+</html>
