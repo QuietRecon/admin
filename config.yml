@@ -5,7 +5,7 @@ name: github
 
 Replace YOUR_REPO_NAME with the exact name of your GitHub repository (e.g. still-got-it-blog)
 
-repo: QuietRecon/YOUR_REPO_NAME
+repo: QuietRecon/admin
 branch: main
 
 Where uploaded images will be stored in your repo
