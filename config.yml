@@ -1,45 +1,31 @@
-Connects Decap CMS directly to your GitHub repository
-
+# Connects Decap CMS to your GitHub repository via your Cloudflare OAuth Worker
 backend:
-name: github
+  name: github
+  repo: QuietRecon/admin
+  branch: main
+  base_url: https://still-got-it-auth.onlinemdpj.workers.dev
 
-Replace YOUR_REPO_NAME with the exact name of your GitHub repository (e.g. still-got-it-blog)
-
-repo: QuietRecon/admin
-branch: main
-
-Where uploaded images will be stored in your repo
-
+# Where uploaded images will be stored in your repo
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
-Your blog posts stored in a single JSON file so your site loads them fast
-
+# Your blog posts stored in a single JSON file so your site loads them fast
 collections:
-
-name: "blog"
-label: "Blog Posts"
-files:
-
-name: "posts"
-label: "All Posts"
-file: "posts.json"
-fields:
-
-name: "items"
-label: "Entries (Newest First)"
-widget: "list"
-summary: "{{fields.date}} — {{fields.title}} ({{fields.category}})"
-fields:
-
-{ label: "Title", name: "title", widget: "string" }
-
-{ label: "ID (short-url-slug)", name: "id", widget: "string", hint: "No spaces, e.g. day-50-training" }
-
-{ label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-
-{ label: "Category", name: "category", widget: "string", hint: "Type an existing category or a new one to auto-create a button" }
-
-{ label: "Short Excerpt", name: "excerpt", widget: "text" }
-
-{ label: "Body", name: "content", widget: "markdown" }
+  - name: "blog"
+    label: "Blog Posts"
+    files:
+      - name: "posts"
+        label: "All Posts"
+        file: "posts.json"
+        fields:
+          - name: "items"
+            label: "Entries (Newest First)"
+            widget: "list"
+            summary: "{{fields.date}} - {{fields.title}} ({{fields.category}})"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "ID (short-url-slug)", name: "id", widget: "string", hint: "No spaces, e.g. day-50-training" }
+              - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Category", name: "category", widget: "string", hint: "Type an existing category or a new one to auto-create a button" }
+              - { label: "Short Excerpt", name: "excerpt", widget: "text" }
+              - { label: "Body", name: "content", widget: "markdown" }
