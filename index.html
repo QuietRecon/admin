@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Still Got It: A Fighter’s Return | Training Log &amp; Blog</title>
   <meta name="description" content="Still Got It: A Fighter's Return — A daily training log covering fast-twitch conditioning, Iron Palm progress, and the road back in North West Tasmania." />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -78,6 +79,46 @@
       font-size: 1.35rem;
       color: #ffffff;
       margin: 1.5rem 0 0.6rem;
+    }
+
+    .post-body strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .post-body a {
+      color: #f87171;
+      text-decoration: underline;
+      word-break: break-word;
+    }
+
+    .post-body a:hover {
+      color: #ffffff;
+    }
+
+    .post-body ul {
+      list-style: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1.15rem;
+      color: #d4d4d4;
+    }
+
+    .post-body ol {
+      list-style: decimal;
+      padding-left: 1.5rem;
+      margin-bottom: 1.15rem;
+      color: #d4d4d4;
+    }
+
+    .post-body li {
+      margin-bottom: 0.4rem;
+      line-height: 1.65;
+    }
+
+    .post-body img {
+      max-width: 100%;
+      border-radius: 0.75rem;
+      margin: 1.25rem 0;
     }
   </style>
 </head>
@@ -259,7 +300,7 @@
 
       // ============================================================
       // 2. YOUR BLOG POSTS
-      //    Loads live from posts.json (updated by /admin editor).
+      //    Loads live from posts.json (updated by /editor/ editor).
       //    Falls back to the starter posts below if posts.json
       //    hasn't been created yet.
       // ============================================================
@@ -326,19 +367,16 @@
         });
       }
 
-      // Convert basic Markdown from /admin into clean HTML paragraphs
+      // Convert Markdown from /editor/ into clean HTML (bold, lists, links, images)
       function parseSimpleMarkdown(text) {
         if (!text) return '';
-        if (text.trim().startsWith('<')) return text;
-        return text
-          .split(/\n\n+/)
-          .map(block => {
-            const trimmed = block.trim();
-            if (trimmed.startsWith('### ')) return `<h3>${trimmed.slice(4)}</h3>`;
-            if (trimmed.startsWith('## ')) return `<h3>${trimmed.slice(3)}</h3>`;
-            return `<p>${trimmed.replace(/\n/g, '<br>')}</p>`;
-          })
-          .join('');
+        if (/^<(p|div|h[1-6]|ul|ol|article|section)\b/i.test(text.trim())) return text;
+        const cleaned = text.replace(/\\~/g, '~');
+        if (typeof marked !== 'undefined') {
+          marked.setOptions({ breaks: true, gfm: true });
+          return marked.parse(cleaned);
+        }
+        return cleaned;
       }
 
       async function loadPostsFromCMS() {
